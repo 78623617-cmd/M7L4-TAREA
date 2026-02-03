@@ -1,0 +1,70 @@
+from speech import transcribir
+import random
+
+#Crear un diccionario con 3 nieveles de palabras en ingles
+
+dictionary_e =  {
+    "facil" : ["hello", "dad", "napkin"],
+    "intermedio" : ["everyone", "headphones"],
+    "dificil": ["computer","cell phone","watermelon"]
+}
+dictionary_es =  {
+    "facil" : ["hola", "papá", "servilleta"],
+    "intermedio" : ["todos", "audifonos"],
+    "dificil": ["tecnologia", "universidad", "informacion", "pronunciacion", "imaginacion"]
+}
+dictionary_fr =  {
+    "facil" : ["Manger", "Ami" , "Merci"],
+    "intermedio" : ["Livre", "Salut"],
+    "dificil": ["Monsieur","Yaourt "]
+}
+def play(nivel, idioma):
+    if idioma == "en-EN":
+        palabras = dictionary_e.get(nivel, [])
+    if idioma == "es-ES":
+        palabras = dictionary_es.get(nivel, [])
+    if idioma == "fr-FR":
+        palabras = dictionary_fr.get(nivel, [])
+    #for palabra in dictionary_e[nivel]:
+        #palabras.append(palabra)
+    if not palabras:
+        print ("La dificultad seleccionada es erronea")
+        return 
+    #if nivel not in dictionary_e.keys():
+        #print ("La dificultad seleccionada es erronea")
+        #return
+    puntos = 0
+    for i in range(3):
+        palabra_azar = random.choice(palabras)
+        print("Por favor, pronuncie esta palabra: ", palabra_azar)
+        palabra_grab = transcribir(idioma)
+        #while palabra_grab == "Error":
+            #palabra_grab = transcribir()
+        if palabra_grab == palabra_azar:
+            print("Correcto! ")
+            puntos += 10
+        else:
+            print("Fallaste :c")
+    print("El juego termino")
+
+idioma = input("Hola,te reto" \
+" un juego tu contra la IA para empezar te dire las reglas 1. pronuncia las palabra correspondiente ¡SI fallas yo tengo un punto! 2.tienes 3 rondas para ganar 3 puntos COMENCEMOS¡¡¡!!!, seleccione un idioma🌍: ")
+
+
+
+while idioma != "Ingles" and idioma != "Español" and idioma !="Frances":
+    print("Idioma erroneo")
+    idioma = input("seleccione un idioma🌍:")
+    print(idioma)
+if idioma == "Ingles":
+    idioma = "en-EN"
+elif idioma == "Español":
+    idioma = "es-ES"
+elif idioma == "Frances":
+    idioma = "fr-FR"
+
+nivel = input("Seleccione un niverl: [facil]-[intermedio]-[dificil]")
+play(nivel.lower(), idioma)
+
+        
+        
